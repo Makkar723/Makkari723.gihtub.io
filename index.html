@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Name — Projects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0D1117;
+      --surface:   #161B22;
+      --border:    #21262D;
+      --blue:      #4FC3F7;
+      --blue-dim:  #1C3A4A;
+      --amber:     #FFB74D;
+      --amber-dim: #3D2C0A;
+      --green:     #56D364;
+      --text:      #E6EDF3;
+      --muted:     #8B949E;
+      --radius:    8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13, 17, 23, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--blue); }
+
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    .hero {
+      padding: clamp(4rem, 10vw, 7rem) clamp(1.5rem, 5vw, 4rem) clamp(3rem, 7vw, 5rem);
+      max-width: 780px;
+    }
+
+    .hero-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--blue);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 20px;
+      height: 1px;
+      background: var(--blue);
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.2rem, 6vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--blue);
+    }
+
+    .hero-bio {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 540px;
+      margin-bottom: 2rem;
+      line-height: 1.75;
+    }
+
+    .hero-links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.15s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--blue);
+      color: #0D1117;
+    }
+    .btn-primary:hover { background: #81D4FA; }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { color: var(--text); border-color: var(--muted); }
+
+    /* ── SECTION ── */
+    .section {
+      padding: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 5vw, 4rem);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .section-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* ── PROJECT GRID ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 1px);
+      overflow: hidden;
+    }
+
+    /* ── PROJECT CARD ── */
+    .project-card {
+      background: var(--surface);
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      transition: background 0.15s;
+      position: relative;
+    }
+    .project-card:hover { background: #1C2128; }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      background: var(--blue-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+
+    .card-links { display: flex; gap: 0.4rem; }
+
+    .card-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.75rem;
+      transition: all 0.15s;
+    }
+    .card-link:hover { color: var(--blue); border-color: var(--blue); }
+
+    .card-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+
+    .card-guide {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .card-desc {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    /* highlight key metrics inline */
+    .card-desc strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* ── TECH TAGS ── */
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: auto;
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      letter-spacing: 0.02em;
+      font-weight: 500;
+    }
+
+    .tag-lang {
+      background: var(--blue-dim);
+      color: var(--blue);
+      border: 1px solid rgba(79, 195, 247, 0.2);
+    }
+
+    .tag-db {
+      background: var(--amber-dim);
+      color: var(--amber);
+      border: 1px solid rgba(255, 183, 77, 0.2);
+    }
+
+    .tag-tool {
+      background: #1A2A1A;
+      color: var(--green);
+      border: 1px solid rgba(86, 211, 100, 0.2);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem clamp(1.5rem, 5vw, 4rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav>
+    <a href="#" class="nav-logo">Eshaan<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="https://github.com/makkar723" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="mailto:eshaan24209@iiitd.ac.in">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <header class="hero" style="margin: 0 auto; padding-left: clamp(1.5rem, 5vw, 4rem);">
+    <p class="hero-eyebrow">CS Student · IIIT Delhi</p>
+    <h1>Systems that<br /><em>actually work.</em></h1>
+    <p class="hero-bio">
+      Building systems — ERP platforms, OS subsystems, simulators — with a focus on
+      correctness, security, and clean architecture. Currently studying Computer Science and Applied Mathematics at IIIT Delhi.
+    </p>
+    <div class="hero-links">
+      <a href="https://github.com/makkar723" class="btn btn-primary" target="_blank" rel="noopener">
+        ↗ GitHub Profile
+      </a>
+      <a href="mailto:eshaan24209@iiitd.ac.in" class="btn btn-ghost">Get in touch</a>
+    </div>
+  </header>
+
+  <!-- ── PROJECTS ── -->
+  <main>
+    <div class="section">
+      <div class="section-header">
+        <span class="section-title">Projects</span>
+        <span class="section-count">4 repositories</span>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- ── PROJECT 1: University ERP ── -->
+        <article class="project-card">
+          <div class="card-top">
+            <div class="card-icon">🏛</div>
+            <div class="card-links">
+              <a href="https://github.com/Makkar723/University-ERP-System" class="card-link" title="GitHub" target="_blank" rel="noopener">GH</a>
+            </div>
+          </div>
+          <h2 class="card-title">University ERP System</h2>
+          <p class="card-guide">// Guide: Sambuddho Chakravarty</p>
+          <p class="card-desc">
+            Full-stack desktop ERP in Java 17/Swing managing student enrollment, instructor grading, and
+            admin course scheduling across <strong>3 roles</strong> and <strong>9 MySQL tables</strong>.
+            BCrypt auth with dual-database credential isolation, role-based access, and
+            <strong>100% parameterized queries</strong> eliminating SQL injection across 63 DAO methods.
+          </p>
+          <div class="card-tags">
+            <span class="tag tag-lang">Java 17</span>
+            <span class="tag tag-lang">Swing</span>
+            <span class="tag tag-db">MySQL</span>
+            <span class="tag tag-tool">HikariCP</span>
+            <span class="tag tag-tool">BCrypt</span>
+          </div>
+        </article>
+
+        <!-- ── PROJECT 2: RISC-V Simulator ── -->
+        <article class="project-card">
+          <div class="card-top">
+            <div class="card-icon">⚙️</div>
+            <div class="card-links">
+              <a href="https://github.com/Makkar723/CO-Group-66" class="card-link" title="GitHub" target="_blank" rel="noopener">GH</a>
+            </div>
+          </div>
+          <h2 class="card-title">RISC-V Simulator & Assembler</h2>
+          <p class="card-guide">// Guide: Sujay Deb</p>
+          <p class="card-desc">
+            Supports <strong>5 RISC-V instruction formats</strong> (R, I, S, B, J) and
+            <strong>20+ instructions</strong>, enabling binary-to-assembly translation and
+            instruction-level program execution. Validated against sample test programs for
+            accurate state transitions.
+          </p>
+          <div class="card-tags">
+            <span class="tag tag-lang">Python</span>
+            <span class="tag tag-tool">RISC-V ISA</span>
+          </div>
+        </article>
+
+        <!-- ── PROJECT 3: Hostel Management ── -->
+        <article class="project-card">
+          <div class="card-top">
+            <div class="card-icon">🏠</div>
+            <div class="card-links">
+              <a href="https://github.com/Makkar723/Hostel-Management-System" class="card-link" title="GitHub" target="_blank" rel="noopener">GH</a>
+            </div>
+          </div>
+          <h2 class="card-title">IIITD Hostel Management System</h2>
+          <p class="card-guide">// Guide: Mukesh Mohania</p>
+          <p class="card-desc">
+            Automates room allocation, waitlist prioritization, and occupancy tracking.
+            MySQL triggers enforce business rules at the database level.
+            <strong>100% concurrency safety</strong> via row-level locking and ACID transactions,
+            stress-tested under parallel access.
+          </p>
+          <div class="card-tags">
+            <span class="tag tag-lang">Node.js</span>
+            <span class="tag tag-lang">Express.js</span>
+            <span class="tag tag-db">MySQL</span>
+            <span class="tag tag-tool">ACID</span>
+          </div>
+        </article>
+
+        <!-- ── PROJECT 4: OS Subsystems ── -->
+        <article class="project-card">
+          <div class="card-top">
+            <div class="card-icon">🖥</div>
+            <div class="card-links">
+              <a href="https://github.com/Makkar723/OS-Assignments-99" class="card-link" title="GitHub" target="_blank" rel="noopener">GH</a>
+            </div>
+          </div>
+          <h2 class="card-title">Operating Systems Subsystems</h2>
+          <p class="card-guide">// Guide: Vivek Kumar</p>
+          <p class="card-desc">
+            Built core OS components: <strong>SimpleLoader</strong>, <strong>SmartLoader</strong>,
+            <strong>SimpleScheduler</strong>, and a minimal shell — covering process loading,
+            memory management, and scheduling from scratch.
+          </p>
+          <div class="card-tags">
+            <span class="tag tag-lang">C</span>
+            <span class="tag tag-lang">C++</span>
+            <span class="tag tag-tool">Systems</span>
+          </div>
+        </article>
+
+      </div><!-- /projects-grid -->
+    </div>
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <p>Built by <a href="https://github.com/makkar723">Eshaan Makkar</a> · IIIT Delhi</p>
+    <p style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;">
+      <a href="https://makkar723.github.io/Makkari723/">view source ↗</a>
+    </p>
+  </footer>
+
+</body>
+</html>
