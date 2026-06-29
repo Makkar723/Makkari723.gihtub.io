@@ -1,8 +1,8 @@
-# [yourname].github.io
+# makkar723.github.io
 
 Personal project portfolio — a static GitHub Pages site showcasing CS coursework and systems projects from IIIT Delhi.
 
-**Live site:** https://yourusername.github.io
+**Live site:** https://makkar723.github.io/Makkari723/
 
 ---
 
@@ -48,18 +48,6 @@ All changes are in `index.html` — no config files.
 - **Email** — replace `you@email.com`
 - **Footer** — update the name and repo link
 
----
-
-## Deploying
-
-This repo is already set up for GitHub Pages. Push to `main` and the site updates automatically.
-
-If you haven't enabled Pages yet:
-
-1. Go to **Settings → Pages**
-2. Source: **Deploy from a branch**
-3. Branch: `main` / `root`
-4. Save — live in ~60 seconds
 
 ---
 
